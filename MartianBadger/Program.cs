@@ -25,10 +25,4 @@ foreach (var line in inputLines)
 
 var robots = InputParser.GetRobots(input);
 
-foreach (var robot in robots)
-{
-    foreach (var instruction in robot.Instructions)
-    {
-        robot.ReceiveInstruction(instruction);
-    }
-}
+RobotController.ProcessRobots(robots, new Position(5,5));

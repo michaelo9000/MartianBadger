@@ -1,14 +1,14 @@
 A Robot object
-which has a position and orientation
-and takes an initial position and orientation
+--which has a position and orientation
+--and takes an initial position and orientation
 
-It has a Move member which takes a command - one of L, R or F
-On L & R, orientation rotates
-On F, position increases in the direction of orientation
-	Use Unity-style additive vectors for simplicity
-After F, compare position to grid bounds to check whether the Robot is LOST and abort execution, returning last position
+--It has a Move member which takes a command - one of L, R or F
+--On L & R, orientation rotates
+--On F, position increases in the direction of orientation
+	--Use Unity-style additive vectors for simplicity
+--After F, compare position to grid bounds to check whether the Robot is LOST and abort execution, returning last position
 
-IMPORTANT: An attempt by a Robot to move FORWARD in the same final position of a Robot which was LOST should be ignored.
+--IMPORTANT: An attempt by a Robot to move FORWARD in the same final position of a Robot which was LOST should be ignored.
 
 Inputs:
 Once:

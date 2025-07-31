@@ -14,28 +14,6 @@
         public char[] Instructions { get; set; }
         public bool IsLost { get; set; }
 
-        // Instructions always come in the form L (left), R (right) or F (forward).
-        // Expand this method if new instruction types are added.
-        public void ReceiveInstruction(char instruction)
-        {
-            switch (instruction)
-            {
-                case 'L':
-                    Rotate(-1);
-                    break;
-                case 'R':
-                    Rotate(1);
-                    break;
-                case 'F':
-                    MoveForward();
-                    break;
-                default:
-                    throw new Exception($"The instruction '{instruction}' is unhandled.");
-            }
-
-            // TODO check if lost.
-        }
-
         internal void Rotate(int direction)
         {
             // Convert the orientation into its index in the enum,
@@ -53,8 +31,6 @@
 
         internal void MoveForward()
         {
-            // TODO check lost robots.
-
             switch (Orientation)
             {
                 case Orientation.N:
@@ -72,6 +48,18 @@
                 default:
                     throw new Exception($"The orientation '{Orientation}' is unhandled.");
             }
+        }
+
+        internal void CheckIfLost(Position gridTopRight)
+        {
+            if
+            (
+                Position.X < 0
+                || Position.Y < 0
+                || Position.X > gridTopRight.X
+                || Position.Y > gridTopRight.Y
+            )
+                IsLost = true;
         }
     }
 }
