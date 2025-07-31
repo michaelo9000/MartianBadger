@@ -8,7 +8,7 @@ On F, position increases in the direction of orientation
 	Use Unity-style additive vectors for simplicity
 After F, compare position to grid bounds to check whether the Robot is LOST and abort execution, returning last position
 
-IMPORTANT: An attempt by a Robot to execute the same movement that caused another Robot to become LOST should be ignored.
+IMPORTANT: An attempt by a Robot to move FORWARD in the same final position of a Robot which was LOST should be ignored.
 
 Inputs:
 Once:
