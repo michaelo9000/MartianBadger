@@ -1,28 +1,21 @@
-﻿using System.Text;
-using MartianBadger;
+﻿using MartianBadger;
 
 Console.WriteLine("Welcome, Captain FUNNYNAME.");
 Console.WriteLine("Your legion of robots is standing by.");
 
-// TODO read from file
-var input = @"5 3
-1 1 E
-RFRFRFRF
-3 2 N
-FRRFLLFFRRFLL
-0 3 W
-LLFFFLFLFL
-";
+Console.WriteLine("Reading your input...");
 
-var inputLines = input.Split('\n');
+var filePath = Path.Combine(Directory.GetCurrentDirectory(), "input.txt");
+var input = File.ReadAllText(filePath);
 
-Console.WriteLine("I've read your inputs as:");
+var (gridMax, robots) = InputParser.GetRobots(input);
 
-foreach (var line in inputLines)
+Console.WriteLine("Sending instructions to robots...");
+RobotController.ProcessRobots(robots, gridMax);
+
+Console.WriteLine("Robot adventures complete. Here are their current positions:");
+
+foreach(var robot in robots)
 {
-    Console.WriteLine(line);
+    Console.WriteLine($"{robot.Position.X} {robot.Position.Y} {robot.Orientation.ToString()} {(robot.IsLost ? "LOST" : "")}");
 }
-
-var robots = InputParser.GetRobots(input);
-
-RobotController.ProcessRobots(robots, new Position(5,5));
