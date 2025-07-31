@@ -1,0 +1,31 @@
+A Robot object
+which has a position and orientation
+and takes an initial position and orientation
+
+It has a Move member which takes a command - one of L, R or F
+On L & R, orientation rotates
+On F, position increases in the direction of orientation
+	Use Unity-style additive vectors for simplicity
+After F, compare position to grid bounds to check whether the Robot is LOST and abort execution, returning last position
+
+IMPORTANT: An attempt by a Robot to execute the same movement that caused another Robot to become LOST should be ignored.
+
+Inputs:
+Once:
+[X Y]
+	Coords of the top right of the grid. 
+	!! Should not exceed 50 for either number.
+In pairs, until termination:
+[X Y O]
+	Coords of the robot start position, and its orientation
+[III...]
+	An array of instructions (R,L,F) of indeterminate length
+	!! Should not exceed 99
+
+Add unit tests, especially the sample data - it includes authoritative expected results!
+
+Probably give an option to automatically enter sample data?
+
+A ReadMe with running instructions, 
+and an explanation of why you've made any tech choices you have, 
+along with an overview of how you have approached the problem
