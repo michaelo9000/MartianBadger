@@ -14,7 +14,7 @@
                         break;
 
                     // Instructions always come in the form L (left), R (right) or F (forward).
-                    // Expand this method if new instruction types are added.
+                    // Expand this statement if new instruction types are added.
                     switch (instruction)
                     {
                         case 'L':
@@ -25,7 +25,7 @@
                             break;
                         case 'F':
                             // If there are any lost robots whose position and orientation match those of this robot,
-                            // skip over the instruction to move forward.
+                            // skip over the instruction to move forward and continue to the next instruction.
                             if (!robots.Any(i => i.IsLost && i.Position.X == robot.Position.X && i.Position.Y == robot.Position.Y && i.Orientation == robot.Orientation))
                             {
                                 var posBeforeMove = new Position(robot.Position.X, robot.Position.Y);
